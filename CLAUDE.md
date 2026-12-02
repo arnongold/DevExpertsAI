@@ -9,6 +9,7 @@ A prompt-only solution with no application code, build or tests. The product is 
 - `.claude/skills/sales-research/SKILL.md`: the research workflow and the report template. Change the brief's structure here.
 - `.claude/skills/sales-research/offering.md`: the seller's CRM product, ICP and competitors. The skill reads it at run time to tailor pitches; while it holds `TODO` placeholders, briefs stay vendor-neutral.
 - `research/`: generated briefs, named `<company-slug>-<YYYY-MM-DD>.md`.
+- `labs/`: course lab exercises. Each lab folder has its own `CLAUDE.md` that applies when working inside it (e.g. `labs/lab2-tandem/`, AI opportunity assessment).
 
 ## Rules for generated briefs
 

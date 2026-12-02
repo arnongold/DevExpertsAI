@@ -1,0 +1,216 @@
+<!doctype html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>טנדם: הערכת הזדמנויות</title>
+<style>
+:root{
+  --bg:#f6f5f1; --card:#ffffff; --ink:#1d2424; --muted:#5d6868; --line:#dcdcd4;
+  --accent:#1f5f57; --accent-soft:#e3efec; --warn:#8a4b0f; --warn-soft:#f7ecdd; --bad:#8c2b3a; --bad-soft:#f6e4e7;
+  --data:#1f5f57; --evid:#6a4a9c; --assume:#8a4b0f; --none:#8c2b3a;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --bg:#121616; --card:#1b2121; --ink:#e7ecea; --muted:#9aa6a4; --line:#2e3838;
+    --accent:#6fc2b4; --accent-soft:#1d3532; --warn:#e3a564; --warn-soft:#3a2b1a; --bad:#ec8f9e; --bad-soft:#3b2228;
+    --data:#6fc2b4; --evid:#b9a0e6; --assume:#e3a564; --none:#ec8f9e;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#121616; --card:#1b2121; --ink:#e7ecea; --muted:#9aa6a4; --line:#2e3838;
+  --accent:#6fc2b4; --accent-soft:#1d3532; --warn:#e3a564; --warn-soft:#3a2b1a; --bad:#ec8f9e; --bad-soft:#3b2228;
+  --data:#6fc2b4; --evid:#b9a0e6; --assume:#e3a564; --none:#ec8f9e;
+}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%}
+body{background:var(--bg);color:var(--ink);font-family:"Segoe UI","Arial Hebrew",Arial,"Noto Sans Hebrew",sans-serif;line-height:1.5}
+.deck{height:100vh;display:flex;flex-direction:column}
+.slide{display:none;flex:1;overflow:auto;padding:32px 16px 24px}
+.slide.on{display:block}
+.inner{max-width:1080px;margin:0 auto}
+.kicker{font-size:13px;letter-spacing:.08em;color:var(--muted);margin:0 0 6px}
+h1{font-size:clamp(26px,4vw,42px);line-height:1.15;margin:0 0 12px}
+h2{font-size:clamp(22px,3vw,32px);margin:0 0 16px}
+p{margin:0 0 10px}
+.lead{font-size:clamp(17px,2vw,21px);color:var(--muted);max-width:820px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:16px 18px;margin-bottom:12px}
+.problem{border-inline-start:4px solid var(--bad);background:var(--bad-soft)}
+.grid{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(240px,1fr))}
+.big{font-size:30px;font-weight:700;color:var(--accent);line-height:1.1}
+table{width:100%;border-collapse:collapse;background:var(--card);border:1px solid var(--line);border-radius:10px;overflow:hidden;font-size:15px}
+th,td{text-align:right;padding:9px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+th{background:var(--accent-soft);font-weight:600}
+.tw{overflow-x:auto}
+.hitl{background:var(--accent-soft);font-weight:600}
+.tag{display:inline-block;font-size:11px;font-weight:600;padding:1px 6px;border-radius:999px;border:1px solid currentColor;margin-inline-start:4px;white-space:nowrap;vertical-align:1px}
+.t-d{color:var(--data)} .t-e{color:var(--evid)} .t-a{color:var(--assume)} .t-n{color:var(--none)}
+.legend{font-size:13px;color:var(--muted);margin-top:8px}
+ol,ul{margin:0;padding-inline-start:22px} li{margin-bottom:6px}
+.nav{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:10px 16px;border-top:1px solid var(--line);background:var(--card)}
+.nav button{font:inherit;background:var(--accent);color:var(--bg);border:0;border-radius:8px;padding:8px 14px;cursor:pointer}
+.nav button:disabled{opacity:.35;cursor:default}
+.dots{display:flex;gap:6px}
+.dot{width:9px;height:9px;border-radius:50%;background:var(--line)} .dot.on{background:var(--accent)}
+.count{font-size:13px;color:var(--muted);min-width:48px;text-align:center}
+.q{font-weight:600}
+.note{font-size:13px;color:var(--muted)}
+</style>
+</head>
+<body>
+<div class="deck">
+
+<!-- 1 -->
+<section class="slide on" aria-label="שקף 1">
+<div class="inner">
+  <p class="kicker">גילוי תהליך והערכת הזדמנויות AI</p>
+  <h1>הטיפול בפניות לקוחות ב"טנדם"</h1>
+  <p class="lead">בעלת התהליך: <strong>מיכל לוי</strong>, ראשת צוות התמיכה · מזמינת ההערכה: <strong>יעל כהן</strong>, VP Customer Success</p>
+  <div class="card problem">
+    <p><strong>הבעיה:</strong> ראשת הצוות מוציאה כמעט יום עבודה בשבוע על מיון ועל דוח, במקום על לקוחות.</p>
+    <ul>
+      <li>מיון: 45 דקות בכל בוקר <span class="tag t-e">עדות</span></li>
+      <li>דוח שבועי: 2–2.5 שעות <span class="tag t-e">עדות</span></li>
+      <li>אותה שאלה נענית מחדש פעם אחרי פעם: 34 מתוך 100 פניות חוזרות <span class="tag t-d">נתונים</span></li>
+      <li>כשמיכל בחופש, המיון משתבש והדוח לא יוצא</li>
+    </ul>
+  </div>
+  <div class="grid">
+    <div class="card"><p class="note">החברה</p><p>SaaS ישראלית, כ-40 עובדים <span class="tag t-e">עדות</span>, כ-180 לקוחות עסקיים <span class="tag t-e">עדות</span></p></div>
+    <div class="card"><p class="note">הצוות והמחלקות</p><p>תמיכה: מיכל לוי, עומר בן-דוד, נועה שרעבי, דניאל אזולאי. נוגעים בתהליך: כספים (שירה אדרי), מוצר (רון מלכה), פיתוח (איתי גרוס)</p></div>
+    <div class="card"><p class="note">מקורות</p><p><strong>customers.csv</strong>: 100 פניות, 20/05/2026–17/08/2026 <span class="tag t-d">נתונים</span>. <strong>process-notes.md</strong>: ציטוטים, נוהל SOP-CS-004, מסירות משמרת ומיילים <span class="tag t-e">עדות</span></p></div>
+  </div>
+  <p class="legend">מקרא: <span class="tag t-d">נתונים</span> נספר מה-CSV · <span class="tag t-e">עדות</span> נאמר על ידי אנשים · <span class="tag t-a">הנחה</span> הסקה שלנו · <span class="tag t-n">אין נתונים</span> חסר ולא הושלם</p>
+</div>
+</section>
+
+<!-- 2 -->
+<section class="slide" aria-label="שקף 2">
+<div class="inner">
+  <p class="kicker">מיפוי תהליך (Process Mapping), כפי שהוא קורה בפועל</p>
+  <h2>שמונה צעדים, ארבע העברות, שלוש שמסתיימות ב"לא ידוע"</h2>
+  <div class="tw"><table>
+    <thead><tr><th>צעד</th><th>שחקן</th><th>המתנה או העברה</th></tr></thead>
+    <tbody>
+      <tr><td>1. קליטה. וואטסאפ וטלפון מוקלדים ידנית</td><td>מיכל לוי, נציגים</td><td>35 מתוך 100 בערוצים ידניים <span class="tag t-d">נתונים</span>. פרטים אובדים <span class="tag t-e">עדות</span></td></tr>
+      <tr><td>2. מיון וחלוקה ב-8:15</td><td>מיכל לוי (בחופשה: עומר)</td><td>45 דק' ביום, 90 ביום ראשון <span class="tag t-e">עדות</span>. פנייה מאוחרת מחכה למחרת <span class="tag t-a">הנחה</span></td></tr>
+      <tr><td>3. בקשת השלמת פרטים</td><td>מיכל לוי</td><td>יום עד יומיים, לפעמים נסגרת בלי מענה <span class="tag t-e">עדות</span></td></tr>
+      <tr><td>4. חיפוש תשובה קודמת וכתיבה</td><td>עומר, נועה</td><td>גוגל-דוק מ-2024, ג'ימייל, קבוצת וואטסאפ <span class="tag t-e">עדות</span></td></tr>
+      <tr><td>5. חיוב וחשבוניות</td><td>שירה אדרי</td><td>2–3 ימים, עד שבוע <span class="tag t-e">עדות</span></td></tr>
+      <tr><td>6. תקלה מורכבת, ואחריה Jira</td><td>דניאל אזולאי, איתי גרוס</td><td>30 דק' עבודה כפולה בכל העברה <span class="tag t-e">עדות</span>. אחר כך: לא ידוע</td></tr>
+      <tr><td>7. בקשת פיצ'ר</td><td>רון מלכה</td><td>"נערמות", אין תוצר <span class="tag t-e">עדות</span></td></tr>
+      <tr><td>8. דוח שבועי ליעל</td><td>מיכל לוי</td><td>2–2.5 ש' בשבוע <span class="tag t-e">עדות</span>. לא יצא בחופשה</td></tr>
+    </tbody>
+  </table></div>
+</div>
+</section>
+
+<!-- 3 -->
+<section class="slide" aria-label="שקף 3">
+<div class="inner">
+  <p class="kicker">מיפוי זרם ערך (Value Stream Mapping): חמשת סימני הבזבוז</p>
+  <h2>איפה הזמן נשרף</h2>
+  <div class="grid">
+    <div class="card"><p class="big">34/100</p><p><strong>אותו מידע מוזן שוב:</strong> פניות זהות מילה במילה, ב-17 זוגות <span class="tag t-d">נתונים</span>. נועה: "הפעם החמישית... כתבתי מחדש" <span class="tag t-e">עדות</span></p></div>
+    <div class="card"><p class="big">35/100</p><p><strong>העתקה ידנית בין כלים:</strong> וואטסאפ וטלפון מוקלדים ידנית <span class="tag t-d">נתונים</span>. הנוהל אומר "מיד"</p></div>
+    <div class="card"><p class="big">2–3 ימים</p><p><strong>המתנות ארוכות:</strong> חיוב אצל כספים, ומקרה של 4 ימים <span class="tag t-e">עדות</span>. השלמת פרטים: יום עד יומיים <span class="tag t-e">עדות</span></p></div>
+    <div class="card"><p class="big">30 דק'</p><p><strong>עבודה חוזרת בגלל שגיאה:</strong> דניאל מתחיל מאפס, 3 פעמים לאחרונה <span class="tag t-e">עדות</span>. 4 סיווגים שגויים בחופשה <span class="tag t-e">עדות</span></p></div>
+    <div class="card"><p class="big">1 אדם</p><p><strong>ידע נעול:</strong> המיון והדוח אצל מיכל, והמספר העסקי על הטלפון הפרטי שלה <span class="tag t-e">עדות</span></p></div>
+    <div class="card problem"><p class="big" style="color:var(--bad)">33 / 250</p><p><strong>הנפח החודשי לא מוסכם:</strong> כ-33 בחודש ב-CSV <span class="tag t-d">נתונים</span> מול 120, 200 ו-250 <span class="tag t-e">עדות</span>. זמן מחזור וזמן שמוסיף ערך: <span class="tag t-n">אין נתונים</span></p></div>
+  </div>
+</div>
+</section>
+
+<!-- 4 -->
+<section class="slide" aria-label="שקף 4">
+<div class="inner">
+  <p class="kicker">הערכת הזדמנויות AI · מטריצת השפעה מול מורכבות (3 = גבוה)</p>
+  <h2>טבלת הדירוג</h2>
+  <div class="tw"><table>
+    <thead><tr><th>הזדמנות</th><th>ערך</th><th>מורכבות</th><th>רביע</th><th>הצדקה</th></tr></thead>
+    <tbody>
+      <tr><td><strong>A. סיווג וניתוב מוצעים + תיוג "חוזרת"</strong></td><td>4</td><td>2</td><td>ניצחון מהיר</td><td>מחליף את רוב 45 דק' המיון <span class="tag t-e">עדות</span> ומייצר את מדידת החזרות</td></tr>
+      <tr><td>C. דוח שבועי אוטומטי</td><td>3</td><td>1</td><td>ניצחון מהיר</td><td>2–2.5 ש' בשבוע <span class="tag t-e">עדות</span>. ייצוא ופיבוט קבועים</td></tr>
+      <tr><td>D. בדיקת שלמות בקליטה</td><td>3</td><td>2</td><td>ניצחון מהיר</td><td>חוסך המתנה של יום עד יומיים <span class="tag t-e">עדות</span>. "חצי מהפניות" לא נמדד</td></tr>
+      <tr><td>B. מענה "תקלה ידועה"</td><td>3</td><td>3</td><td>הימור גדול</td><td>כ-10 בחודש <span class="tag t-d">נתונים</span>. צריך קודם לבנות מאגר תשובות</td></tr>
+      <tr><td>F. קליטת וואטסאפ וטלפון</td><td>3</td><td>4</td><td>הימור גדול</td><td>35/100 <span class="tag t-d">נתונים</span>. קודם תיקון תהליך: הטלפון הפרטי</td></tr>
+      <tr><td>E. סיכום העברה לדניאל</td><td>2</td><td>1</td><td>ממלא זמן</td><td>אולי מספיק שדה חובה בלי AI</td></tr>
+      <tr><td>H. צ'טבוט ישיר ללקוח</td><td>2</td><td>5</td><td>מוותרים</td><td>אין בסיס ידע אמין ואין אדם בלולאה</td></tr>
+    </tbody>
+  </table></div>
+  <p class="note">ROI של A: כ-130–190 שעות בשנה <span class="tag t-a">הנחה</span> × עלות שעה <span class="tag t-n">אין נתונים</span> − פיתוח <span class="tag t-n">אין נתונים</span>. מעקב אחר העברות (G) לא דורג: הקלט שלו לא קיים.</p>
+</div>
+</section>
+
+<!-- 5 -->
+<section class="slide" aria-label="שקף 5">
+<div class="inner">
+  <p class="kicker">ההזדמנות הנבחרת · אדם בלולאה (Human-in-the-Loop)</p>
+  <h2>A. ה-AI מציע, מיכל מאשרת</h2>
+  <div class="tw"><table>
+    <thead>
+      <tr><th colspan="2">לפני</th><th colspan="3">אחרי</th></tr>
+      <tr><th>שלב</th><th>מי מבצע</th><th>שלב</th><th>מה ה-AI עושה</th><th>מי האדם המאשר</th></tr>
+    </thead>
+    <tbody>
+      <tr><td>פנייה מחכה ל-8:15 למחרת</td><td>— (זמן מת)</td><td>סיווג מיידי</td><td>קטגוריה, הצעת נציג, תיוג "חוזרת", רמת ביטחון</td><td class="hitl">מיכל לוי: מאשרת</td></tr>
+      <tr><td>מיון ידני, 45 דק' <span class="tag t-e">עדות</span></td><td>מיכל לוי</td><td>הקצאה בביטחון גבוה</td><td>מקצה לפי ההצעה</td><td class="hitl">מיכל לוי: בלחיצה, פעמיים ביום</td></tr>
+      <tr><td>הקצאה לנציג</td><td>מיכל לוי</td><td>ביטחון נמוך</td><td>מסמן ולא מקצה</td><td class="hitl">מיכל לוי: מסווגת ידנית</td></tr>
+      <tr><td>חיפוש "כבר ענינו?"</td><td>עומר, נועה</td><td>מתויגת "חוזרת"</td><td>מצרף את הפנייה והתשובה הקודמות</td><td class="hitl">הנציג המטפל: מחליט</td></tr>
+      <tr><td>מיכל בחופש: 4 שגיאות <span class="tag t-e">עדות</span></td><td>עומר בן-דוד</td><td>מיכל בחופש</td><td>ממשיך כרגיל</td><td class="hitl">עומר בן-דוד, ואחריו נועה שרעבי</td></tr>
+    </tbody>
+  </table></div>
+  <p class="note">מחוץ לפיילוט: וואטסאפ וטלפון (ממתינים ל-F). שום דבר לא נשלח ללקוח בלי אדם.</p>
+</div>
+</section>
+
+<!-- 6 -->
+<section class="slide" aria-label="שקף 6">
+<div class="inner">
+  <p class="kicker">מדדים ושאלות פתוחות</p>
+  <h2>איך נדע שזה עבד, ומה עוד חסר</h2>
+  <div class="grid">
+    <div class="card"><p class="note">KPI 1: דקות מיון ידני ביום</p><p class="big">45 ← ≤ 10</p><p>בסיס <span class="tag t-e">עדות</span>, לא נמדד. לאמת בשבועיים של מדידה</p></div>
+    <div class="card"><p class="note">KPI 2: פניות מתויגות "חוזרת" או "חדשה"</p><p class="big">0% ← 100%</p><p>בסיס 0% <span class="tag t-e">עדות</span> · שיעור חזרות בפועל 34% <span class="tag t-d">נתונים</span> · התאמה ≥ 90% בבדיקה ידנית</p></div>
+  </div>
+  <div class="card">
+    <p class="q">שאלות פתוחות לבעלת התהליך</p>
+    <ol>
+      <li>עלות שעת עבודה ותקציב פיתוח? <span class="tag t-n">אין נתונים</span>. בלעדיהם ה-ROI נשאר בשעות</li>
+      <li>האם הייצוא מלא? 5 פניות בסופ"ש 14–15/8 <span class="tag t-d">נתונים</span> מול 23 שדווחו <span class="tag t-e">עדות</span></li>
+      <li>שלוש קטגוריות או ארבע? ומי מאשר את הטקסונומיה?</li>
+      <li>מה קורה לפנייה אחרי כספים, Jira ומוצר, ומי סוגר מול הלקוח?</li>
+      <li>אפשר לאסוף חותמות זמן לשבועיים לפני הפיילוט?</li>
+    </ol>
+  </div>
+</div>
+</section>
+
+<nav class="nav" aria-label="ניווט">
+  <button id="prev" type="button" aria-label="הקודם">→ הקודם</button>
+  <div class="dots" id="dots"></div>
+  <span class="count" id="count"></span>
+  <button id="next" type="button" aria-label="הבא">הבא ←</button>
+</nav>
+</div>
+<script>
+(function(){
+  var s=[].slice.call(document.querySelectorAll('.slide')),i=0,dots=document.getElementById('dots');
+  s.forEach(function(){var d=document.createElement('span');d.className='dot';dots.appendChild(d);});
+  function go(n){i=Math.max(0,Math.min(s.length-1,n));
+    s.forEach(function(el,k){el.classList.toggle('on',k===i);dots.children[k].classList.toggle('on',k===i);});
+    document.getElementById('count').textContent=(i+1)+' / '+s.length;
+    document.getElementById('prev').disabled=i===0;document.getElementById('next').disabled=i===s.length-1;
+    s[i].scrollTop=0;}
+  document.getElementById('next').onclick=function(){go(i+1)};
+  document.getElementById('prev').onclick=function(){go(i-1)};
+  document.addEventListener('keydown',function(e){
+    if(e.key==='ArrowLeft'||e.key==='PageDown'||e.key===' '){e.preventDefault();go(i+1);}
+    else if(e.key==='ArrowRight'||e.key==='PageUp'){e.preventDefault();go(i-1);}
+    else if(e.key==='Home'){go(0);} else if(e.key==='End'){go(s.length-1);}
+  });
+  go(0);
+})();
+</script>
+</body>
+</html>
